@@ -27,7 +27,7 @@ def bucket_map(hasher, words):
     return packed
 
 
-def score_clues(clue, bags):
+def score_clues(clue, bags, minimum=0.2, limit=12):
     hasher = FeatureHasher(n_features=DIMENSIONS, input_type="dict", alternate_sign=True)
     query = features(clue)
     reference = [features(bag) for bag in bags]
@@ -35,7 +35,7 @@ def score_clues(clue, bags):
     scores = cosine_similarity(vectors[0:1], vectors[1:]).ravel() if bags else []
     hits = []
     for index, value in enumerate(scores):
-        if value < 0.2:
+        if value < minimum:
             continue
         candidate = reference[index]
         buckets = bucket_map(hasher, query.keys() | candidate.keys())
@@ -52,4 +52,4 @@ def score_clues(clue, bags):
             "collision_slots": distinct_word_slots,
             "auditable": exact_tokens > 0 and clue["category"] == bags[index]["category"],
         })
-    return sorted(hits, key=lambda hit: (-hit["score"], hit["seal_id"]))[:12]
+    return sorted(hits, key=lambda hit: (-hit["score"], hit["seal_id"]))[:limit]

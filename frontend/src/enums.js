@@ -6,4 +6,5 @@ export const STATUS = {
   queued: '待匹配', ranked: '匹配完成', failed: '匹配失败',
 };
 export const EVENT_NAMES = {seal_created: '建立封袋', proof_rejected: '私密核验拒绝',
-  claim_verified: '认领核验', dispatched: '发运', received: '复扫入柜', released: '交付取件人'};
+  claim_verified: '认领核验', dispatched: '发运', received: '复扫入柜', released: '交付取件人',
+  return_rejected: '退件暗记拒绝', returned: '退件换签留档', return_intake: '退件换签入柜'};

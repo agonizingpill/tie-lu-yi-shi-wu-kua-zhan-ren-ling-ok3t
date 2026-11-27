@@ -6,10 +6,11 @@ import {claims} from './pages/claims.js';
 import {loginPage} from './pages/login.js';
 import {recall} from './pages/recall.js';
 import {registry} from './pages/registry.js';
+import {returns} from './pages/returns.js';
 import {transfer} from './pages/transfer.js';
 
 const shell = document.getElementById('shell');
-const pages = {registry, recall, transfer, claims};
+const pages = {registry, recall, transfer, claims, returns};
 
 async function render() {
   const route = location.hash.slice(1);

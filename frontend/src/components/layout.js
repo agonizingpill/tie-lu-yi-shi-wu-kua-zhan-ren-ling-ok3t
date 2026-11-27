@@ -3,6 +3,7 @@ import {ROLES} from '../enums.js';
 
 export const navigation = [
   ['registry', '封袋台账'], ['recall', '线索匹配'], ['transfer', '跨站转运'], ['claims', '认领交付'],
+  ['returns', '退件回柜'],
 ];
 
 export function masthead(user, active) {

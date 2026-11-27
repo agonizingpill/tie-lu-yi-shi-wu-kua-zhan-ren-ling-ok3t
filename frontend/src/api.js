@@ -33,4 +33,9 @@ export const api = {
   transfers: () => request('/transfers'),
   dispatch: body => request('/transfers', body),
   receive: (code, seal) => request('/transfers/' + encodeURIComponent(code) + '/receive', {scanned_seal: seal}),
+  returnCandidates: body => request('/returns/candidates', body),
+  returns: () => request('/returns'),
+  returnItem: body => request('/returns', body),
+  returnReceipt: id => request('/returns/' + id),
+  returnLookup: seal => request('/returns/lookup/' + encodeURIComponent(seal)),
 };

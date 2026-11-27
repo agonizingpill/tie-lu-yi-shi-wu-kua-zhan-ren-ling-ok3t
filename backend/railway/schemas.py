@@ -56,6 +56,19 @@ class ClaimProof(Input):
     answer: Proof
 
 
+class ReturnClue(PublicClue):
+    """旅客退回失物时提供的公开描述，用来给未办退回的交付单排序。"""
+
+
+class ReturnRequest(PublicClue):
+    """核对原暗记后换新封签入柜，并按重录的暗记建档。"""
+
+    claim_id: int
+    new_seal_id: Seal
+    original_mark: Proof
+    new_mark: Proof
+
+
 class DispatchRequest(Input):
     claim_id: int
     carrier_train: Train
